@@ -81,7 +81,44 @@ function editWorkout(w){let modal=document.getElementById('modal');document.getE
 function renderLibrary(){let q=(document.getElementById('lib-search').value||'').toLowerCase(),list=document.getElementById('library-list');list.innerHTML='';allExercises().filter(n=>n.toLowerCase().includes(q)).forEach(n=>{let row=document.createElement('div');row.className='card workout-row';row.innerHTML='<strong>'+escapeHtml(n)+'</strong><span class="tag">EXERCISE</span>';list.appendChild(row)})}
 document.getElementById('lib-search').addEventListener('input',renderLibrary);document.getElementById('add-ex').onclick=()=>{let name=document.getElementById('custom-ex').value.trim(),muscle=document.getElementById('custom-muscle').value;if(!name)return alert('Enter an exercise name');data.custom.push({name,muscle});persist();document.getElementById('custom-ex').value='';renderLibrary();alert('Exercise added to your library.')};
 document.getElementById('save-settings').onclick=()=>{data.settings={goal:document.getElementById('goal').value,experience:document.getElementById('experience').value,days:document.getElementById('days').value,rest:document.getElementById('rest').value};persist();alert('Preferences saved.')};
-document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='iron-workout-backup.json';a.click();URL.revokeObjectURL(url)};
+document.getElementById('export').onclick = async () => {
+  const json = JSON.stringify(data, null, 2);
+  const file = new File(
+    [json],
+    'iron-workout-backup.json',
+    { type: 'application/json' }
+  );
+
+  if (
+    navigator.canShare &&
+    navigator.canShare({ files: [file] })
+  ) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: 'IRON Workout Backup'
+      });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+
+  const blob = new Blob([json], {
+    type: 'application/json'
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'iron-workout-backup.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+};
 document.getElementById('import').onchange=e=>{let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let obj=JSON.parse(reader.result);if(!obj.workouts)throw Error();data=obj;persist();renderHistory();renderPR();renderChart();alert('Backup imported.')}catch(err){alert('That backup file is not valid.')}};reader.readAsText(file)};
 document.getElementById('reset').onclick=()=>{if(confirm('Reset all saved workout data in this browser? Imported baseline workouts will be restored.')){data={workouts:seed,custom:[],settings:{}};persist();renderHistory();renderPR();renderChart();alert('Workout history reset to baseline.')}};
 updateStats();renderHistory();renderPR();renderChart();renderLibrary();
