@@ -30,7 +30,15 @@
 <section class="screen" id="settings"><div class="eyebrow">PREFERENCES</div><div class="card"><h3>Training profile</h3><label class="note">Fitness goal</label><select class="field" id="goal"><option>Improve overall physique / build muscle</option><option>Strength</option><option>General fitness</option><option>Fat loss</option></select><label class="note">Experience level</label><select class="field" id="experience"><option>Beginner / returning</option><option>Intermediate</option><option>Advanced</option></select><label class="note">Weekly training days</label><select class="field" id="days"><option>3</option><option selected>4</option><option>5</option><option>6</option></select><label class="note">Default rest timer (seconds)</label><select class="field" id="rest"><option>60</option><option selected>90</option><option>120</option><option>180</option></select><button class="primary" id="save-settings">SAVE PREFERENCES</button></div><div class="section-head"><h3>Data</h3></div><div class="card"><p class="note">Your changes and workout logs are saved in this browser using local storage. Export a backup to move your data or keep it safe.</p><div class="session-actions"><button class="secondary" id="export">EXPORT BACKUP JSON</button><label class="secondary" style="cursor:pointer">IMPORT BACKUP <input id="import" type="file" accept=".json" hidden></label><button class="danger" id="reset">RESET SAVED WORKOUTS</button></div></div></section>
 </main>
 </div>
-<div class="bottom"><button class="active" data-page="home"><b>◈</b>Home</button><button data-page="history"><b>▤</b>History</button><button data-page="workout"><b>＋</b>Workout</button><button data-page="prs"><b>↗</b>PRs</button><button data-page="progress"><b>◷</b>Progress</button></div>
+<div class="bottom">
+  <button class="active" data-page="home"><b>◈</b>Home</button>
+  <button data-page="history"><b>▤</b>History</button>
+  <button data-page="workout"><b>＋</b>Workout</button>
+  <button data-page="prs"><b>↗</b>PRs</button>
+  <button data-page="progress"><b>◷</b>Progress</button>
+  <button data-page="library"><b>▦</b>Library</button>
+  <button data-page="settings"><b>⚙</b>Settings</button>
+</div>
 <div class="modal-back" id="modal"><div class="modal"><h3 id="modal-title">Edit workout</h3><div id="modal-content"></div><div class="session-actions"><button class="primary" id="modal-save">SAVE</button><button class="secondary" id="modal-cancel">CANCEL</button></div></div></div>
 <script>
 const seed=[
